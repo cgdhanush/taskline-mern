@@ -1,0 +1,16 @@
+# Code0 activity log
+
+## Status and attribution
+
+Code0 (frigga.code0) was installed in VS Code, and the developer confirmed signing in. The initial application was implemented with OpenAI Codex in this workspace. **No Code0-assisted review sessions have yet been verified.** Installation and sign-in do not count as the required 3–5 development activities. Do not describe the following planned reviews as completed until they have actually run in Code0.
+
+Open this repository in VS Code, open CodeZero Chat, and run each prompt below. Save a short response excerpt or screenshot, note what you changed, and independently rerun the relevant verification. Never include the Atlas URI or credentials in screenshots.
+
+| Activity                    | Prompt to use in Code0                                                                                                                                                                            | Independent verification                                                                                                      | Actual outcome / evidence     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| API validation review       | Review server/src/validation.js and routes/tasks.js. Check partial updates, unknown fields, calendar dates, literal search, and invalid IDs. Identify concrete bugs and explain proposed changes. | Run npm test -w server; compare HTTP statuses and database state with the assertions.                                         | Pending actual Code0 session. |
+| Database integration review | Trace task creation from the route to MongoDB. Review db.js, models/Task.js, and index.js for buffering, validation, startup failures, and shutdown. Explain the persistence boundary.            | Start with Atlas, create a task, restart the API, and confirm the task remains. Test a bad URI without revealing credentials. | Pending actual Code0 session. |
+| React workflow review       | Review App.jsx, TaskForm.jsx, and api.js for stale requests, failed saves, loading state, keyboard access, and filters. Recommend a focused correction if needed.                                 | Run client tests and npm run test:e2e; manually use the form with keyboard and simulate an API failure.                       | Pending actual Code0 session. |
+| Test and refactoring review | Review server/test/tasks.test.js and e2e/tasks.spec.js against the implementation. Find a missing meaningful edge case and explain why it matters.                                                | Add or revise the relevant test, observe a failure if a bug exists, fix it, and rerun lint, tests, build, and e2e.            | Pending actual Code0 session. |
+
+For each completed activity record: date, exact prompt, Code0 suggestion, accepted/rejected changes with reasoning, verification command and result, final outcome, and evidence path.
