@@ -1,6 +1,6 @@
 # Verification record
 
-Verified locally on 31 December 2026 using Node.js 26.15.0 and npm 12.2.3. The repository also includes a Node.js 22 GitHub Actions workflow; hosted CI has not yet run.
+Verified locally on 31 December 2026 using Node.js 26.15.0 and npm 12.2.3. The repository also includes a Node.js 22 GitHub Actions workflow; hosted CI status is available in the repository’s Actions tab.
 
 | Check                      | Observed result                                                                                                                                                                          |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -28,5 +28,5 @@ The automated API and browser suites use real disposable MongoDB processes, not 
 ## Remaining submission items
 
 - Complete and record actual Code0-assisted review sessions in CODE0.md. Installation/sign-in alone is not tool-usage evidence.
-- Publish to the developer's authenticated GitHub account and confirm the hosted CI result.
+- Repository published: https://github.com/cgdhanush/taskline-mern. Hosted CI status: https://github.com/cgdhanush/taskline-mern/actions/workflows/ci.yml.
 - No public hosted application has been deployed. Local application URL: http://127.0.0.1:4000.

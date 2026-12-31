@@ -1,5 +1,9 @@
 # Taskline
 
+[![Checks](https://github.com/cgdhanush/taskline-mern/actions/workflows/ci.yml/badge.svg)](https://github.com/cgdhanush/taskline-mern/actions/workflows/ci.yml)
+
+Public repository: https://github.com/cgdhanush/taskline-mern
+
 A calm, practical task board for small teams that lose track of work across chats and notes. Capture a task, set its priority and due date, move it through To do → In progress → Done, and find it again with search and filters.
 
 ## Features
@@ -131,7 +135,7 @@ Code0 is required by the assignment. It has been installed and the developer con
 
 ## Submission status
 
-Implementation, 30 automated checks, production build, desktop/mobile screenshots, and Atlas CRUD/reconnect verification are complete. GitHub publishing is awaiting account authentication. The four Code0 review sessions and their evidence remain pending; see the activity log.
+Implementation, 30 automated checks, production build, desktop/mobile screenshots, and Atlas CRUD/reconnect verification are complete. The public repository is published at https://github.com/cgdhanush/taskline-mern. See the Checks badge for hosted CI status. The four Code0 review sessions and their evidence remain pending; see the activity log.
 
 ## Understanding the implementation
 
