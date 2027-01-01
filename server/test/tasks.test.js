@@ -129,6 +129,12 @@ describe('Task API with a real isolated MongoDB process', () => {
     const { body } = await request(app).get('/api/tasks/summary').expect(200);
     expect(body.data).toEqual({ total: 3, done: 1, inProgress: 1, overdue: 1 });
   });
+  it('returns zero counts when there are no tasks', async () => {
+    const response = await request(app).get('/api/tasks/summary').expect(200);
+    expect(response.body).toEqual({
+      data: { total: 0, done: 0, inProgress: 0, overdue: 0 },
+    });
+  });
   it('validates at the database model layer too', async () => {
     await expect(
       Task.create({ title: 'Invalid', dueDate: '2027-02-30' }),

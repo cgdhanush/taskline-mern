@@ -19,6 +19,7 @@ export default function Dialog({ title, onClose, busy = false, children }) {
       <header className="dialog-heading">
         <h2 id="dialog-title">{title}</h2>
         <button
+          type="button"
           className="icon-button"
           aria-label="Close dialog"
           disabled={busy}

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "test": "vitest run"
+    "test": "TMPDIR=./node_modules vitest run"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.2",

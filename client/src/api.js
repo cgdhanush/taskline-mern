@@ -1,13 +1,18 @@
 export async function request(path, options = {}) {
   let response;
+  const signal = options.signal
+    ? AbortSignal.any([options.signal, AbortSignal.timeout(15000)])
+    : AbortSignal.timeout(15000);
   try {
     response = await fetch(`/api${path}`, {
       ...options,
       headers: { 'Content-Type': 'application/json', ...options.headers },
-      signal: options.signal || AbortSignal.timeout(15000),
+      signal,
     });
   } catch (error) {
     if (error.name === 'AbortError') throw error;
+    if (error.name === 'TimeoutError')
+      throw new Error('The request timed out. Please try again.');
     throw new Error(
       'Cannot reach the server. Check your connection and try again.',
     );
@@ -35,9 +40,17 @@ export const api = {
   list: (params, signal) =>
     request(`/tasks?${new URLSearchParams(params)}`, { signal }),
   summary: (signal) => request('/tasks/summary', { signal }),
-  create: (task) =>
-    request('/tasks', { method: 'POST', body: JSON.stringify(task) }),
-  update: (id, task) =>
-    request(`/tasks/${id}`, { method: 'PATCH', body: JSON.stringify(task) }),
+  create: (task, signal) =>
+    request('/tasks', {
+      method: 'POST',
+      body: JSON.stringify(task),
+      signal,
+    }),
+  update: (id, task, signal) =>
+    request(`/tasks/${id}`, {
+      method: 'PATCH',
+      body: JSON.stringify(task),
+      signal,
+    }),
   remove: (id) => request(`/tasks/${id}`, { method: 'DELETE' }),
 };

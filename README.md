@@ -120,7 +120,7 @@ Screenshots show the actual production React/Express application backed by dispo
 
 ## AI development experience
 
-Code0 is required by the assignment. It has been installed and the developer confirmed sign-in. Initial implementation was assisted by OpenAI Codex. Actual Code0-assisted activities must be recorded honestly; the four scoped review activities, prompts, independent verification steps, and current evidence status are in [the Code0 activity log](docs/CODE0.md). **The Code0 requirement is pending until those sessions and outcomes are recorded.**
+Initial implementation was assisted by OpenAI Codex. On 1 January 2027, the developer supplied evidence of four Code0-assisted activities: API validation, database integration, React workflows, and test coverage. The [Code0 activity log](docs/CODE0.md) records the findings, accepted changes, verification, limitations, and all 19 screenshots. CodeZero Chat used Codex as its selected AI provider.
 
 ## Design decisions and limitations
 
@@ -135,7 +135,7 @@ Code0 is required by the assignment. It has been installed and the developer con
 
 ## Submission status
 
-Implementation, 30 automated checks, production build, desktop/mobile screenshots, and Atlas CRUD/reconnect verification are complete. The public repository is published at https://github.com/cgdhanush/taskline-mern. See the Checks badge for hosted CI status. The four Code0 review sessions and their evidence remain pending; see the activity log.
+Implementation, production build, desktop/mobile screenshots, and the previously recorded Atlas CRUD/reconnect verification are complete. The automated suites now contain 25 API/database tests, four React form tests, and two browser workflows; see [verification results](docs/VERIFICATION.md). The public repository is published at https://github.com/cgdhanush/taskline-mern. See the Checks badge for hosted CI status. All four Code0 review activities now have documented outcomes and linked evidence; see the activity log.
 
 ## Understanding the implementation
 

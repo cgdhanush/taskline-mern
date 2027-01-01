@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Check,
   Plus,
@@ -48,6 +48,7 @@ export default function App() {
   const [deleteError, setDeleteError] = useState('');
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
+  const saveController = useRef(null);
   useEffect(() => {
     const timer = setTimeout(() => {
       setQuery(search);
@@ -109,14 +110,28 @@ export default function App() {
     setNotice(message);
   };
   async function save(task) {
-    if (editor.task) await api.update(editor.task._id, task);
-    else await api.create(task);
-    setEditor(null);
-    setPage(1);
-    refresh(
-      editor.task ? 'Task updated.' : 'Task created. A good place to start.',
-    );
+    const controller = new AbortController();
+    saveController.current?.abort();
+    saveController.current = controller;
+    try {
+      if (editor.task)
+        await api.update(editor.task._id, task, controller.signal);
+      else await api.create(task, controller.signal);
+      if (controller.signal.aborted) return;
+      setEditor(null);
+      setPage(1);
+      refresh(
+        editor.task ? 'Task updated.' : 'Task created. A good place to start.',
+      );
+    } finally {
+      if (saveController.current === controller) saveController.current = null;
+    }
   }
+  const closeEditor = () => {
+    saveController.current?.abort();
+    saveController.current = null;
+    setEditor(null);
+  };
   async function move(task, nextStatus) {
     setBusy(true);
     setError('');
@@ -440,7 +455,7 @@ export default function App() {
           task={editor.task}
           initialStatus={editor.initialStatus}
           onSave={save}
-          onClose={() => setEditor(null)}
+          onClose={closeEditor}
         />
       )}
       {deleting && (
