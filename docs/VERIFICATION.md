@@ -44,4 +44,4 @@ The automated API and browser suites use real disposable MongoDB processes, not 
 
 - Four Code0-assisted activities are now documented with supplied screenshots and reviewed changes in [CODE0.md](CODE0.md).
 - Repository published: https://github.com/cgdhanush/taskline-mern. Hosted CI status: https://github.com/cgdhanush/taskline-mern/actions/workflows/ci.yml.
-- No public hosted application has been deployed. Local application URL: http://127.0.0.1:4000.
+- Render deployment reported by the developer on 1 January 2027: https://taskline-mern.onrender.com/ . Independent live verification was unavailable from the assistant environment (web access failed and curl could not resolve the hostname). Local application URL: http://127.0.0.1:4000.

@@ -4,6 +4,8 @@
 
 Public repository: https://github.com/cgdhanush/taskline-mern
 
+Live demo: https://taskline-mern.onrender.com/
+
 A calm, practical task board for small teams that lose track of work across chats and notes. Capture a task, set its priority and due date, move it through To do → In progress → Done, and find it again with search and filters.
 
 ## Features
@@ -131,7 +133,7 @@ Initial implementation was assisted by OpenAI Codex. On 1 January 2027, the deve
 - Writes complete before the UI refreshes. Failed writes preserve the form and show an error. Updates are last-write-wins; real-time synchronization and conflict resolution are outside this scope.
 - Pagination is across the filtered board; column counts are for the current page. Summary cards always reflect the whole workspace. Concurrent changes can make list and total momentarily differ.
 - Literal substring search is appropriate for this small dataset; a large deployment would need a dedicated indexed search strategy.
-- No attachments, notifications, or public hosted demo. Fonts are bundled locally; the interface works without third-party font requests.
+- No attachments or notifications. Fonts are bundled locally; the interface works without third-party font requests.
 
 ## Submission status
 
